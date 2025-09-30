@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Transformation - Personal Training Intake</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1a1a1a;
+            color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: #2c2c2c;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 135, 0.15);
+            border: 1px solid rgba(0, 255, 135, 0.2);
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00ff87;
+        }
+        h2 {
+            text-align: center;
+            color: #00ff87;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 700;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            box-sizing: border-box;
+            color: #f4f4f4;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00ff87;
+            box-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+        }
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .radio-group label {
+            font-weight: 400;
+            color: #ccc;
+        }
+        button, input[type="submit"] {
+            width: 100%;
+            background: linear-gradient(90deg, #00ff87, #00b35f);
+            color: #1a1a1a;
+            font-weight: 700;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover, input[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 135, 0.2);
+        }
+        #whatsapp-submit {
+             background: linear-gradient(90deg, #25D366, #128C7E);
+             color: white;
+             margin-top: 10px;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #2c2c2c;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.3);
+            border: 1px solid #00ff87;
+            transform: scale(0.9);
+            transition: transform 0.3s ease-out;
+        }
+        .modal-content h3 {
+            color: #00ff87;
+            font-size: 28px;
+        }
+        .modal-content p {
+            color: #ccc;
+            font-size: 18px;
+        }
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #ccc;
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-container">
+            <img src="WhatsApp Image 2025-09-30 at 15.38.46_85ea57f9.jpg" alt="Trainer Logo" class="logo">
+        </div>
+        <h2>Start Your Transformation</h2>
+        <form id="intake-form" action="mailto:rahul777insta@gmail.com" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label for="male"><input type="radio" id="male" name="gender" value="male"> Male</label>
+                    <label for="female"><input type="radio" id="female" name="gender" value="female"> Female</label>
+                    <label for="other"><input type="radio" id="other" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="goals">What are your primary fitness goals?</label>
+                <textarea id="goals" name="goals" placeholder="e.g., lose weight, build muscle, improve endurance..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="medical">Any medical conditions, injuries, or allergies?</label>
+                <textarea id="medical" name="medical" placeholder="Please list anything relevant..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="activity-level">Current Physical Activity Level</label>
+                <select id="activity-level" name="activity-level">
+                    <option value="sedentary">Sedentary (little to no exercise)</option>
+                    <option value="lightly-active">Lightly Active (1-3 days/week)</option>
+                    <option value="moderately-active">Moderately Active (3-5 days/week)</option>
+                    <option value="very-active">Very Active (6-7 days a week)</option>
+                    <option value="extra-active">Extra Active (very hard exercise & physical job)</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="availability">Preferred Training Time</label>
+                <input type="text" id="availability" name="availability" placeholder="e.g., Weekday mornings, Weekend afternoons">
+            </div>
+          
+             <div class="form-group">
+                <button type="button" id="whatsapp-submit">start your Journey</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <span class="close-button" id="close-modal">&times;</span>
+            <img src="WhatsApp Image 2025-09-30 at 15.38.46_85ea57f9.jpg" alt="Trainer Logo" class="logo">
+            <h3>Congratulations!</h3>
+            <p>Your form has been submitted. The first step is taken. Get ready to transform!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('intake-form');
+        const modal = document.getElementById('success-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        form.addEventListener('submit', function(e) {
+            // Don't prevent default for mailto link, just show modal
+            setTimeout(() => {
+                showModal();
+            }, 500); // Short delay to allow mail client to open
+        });
+
+        closeModal.addEventListener('click', function() {
+            hideModal();
+        });
+
+        window.addEventListener('click', function(e) {
+            if (e.target == modal) {
+                hideModal();
+            }
+        });
+
+        function showModal() {
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                 modal.querySelector('.modal-content').style.transform = 'scale(1)';
+            }, 10);
+        }
+
+        function hideModal() {
+            modal.querySelector('.modal-content').style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        document.getElementById('whatsapp-submit').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const dob = document.getElementById('dob').value;
+            const gender = document.querySelector('input[name="gender"]:checked') ? document.querySelector('input[name="gender"]:checked').value : 'Not specified';
+            const goals = document.getElementById('goals').value;
+            const medical = document.getElementById('medical').value;
+            const activityLevel = document.getElementById('activity-level').value;
+            const availability = document.getElementById('availability').value;
+
+            const message = `
+*New Personal Training Client*
+-----------------------------
+*Name:* ${name}
+*Email:* ${email}
+*Phone:* ${phone}
+*DOB:* ${dob}
+*Gender:* ${gender}
+*Goals:* ${goals}
+*Medical:* ${medical}
+*Activity Level:* ${activityLevel}
+*Availability:* ${availability}
+            `;
+
+            if (name === '' || phone === '') {
+                alert('Please fill in at least your Name and Phone Number before submitting via WhatsApp.');
+                return;
+            }
+
+            const whatsappUrl = `https://wa.me/9489522953?text=${encodeURIComponent(message.trim())}`;
+            
+            window.open(whatsappUrl, '_blank');
+            showModal();
+        });
+    </script>
+</body>
+</html>
